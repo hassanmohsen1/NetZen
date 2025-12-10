@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetZen</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+
+    body {
+      margin: 0;
+      font-family: "Cairo", sans-serif;
+      background: #f0f8ff;
+      color: #333;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top:0;
+      width:100%;
+      background: rgba(255,255,255,0.9);
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      padding:15px 0;
+      z-index: 10;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    nav a {
+      color:#2b7aee;
+      text-decoration:none;
+      font-weight:600;
+      padding:10px 20px;
+      border-radius:8px;
+      transition: 0.3s;
+      background: rgba(43,122,238,0.1);
+    }
+
+    nav a:hover {
+      background: linear-gradient(45deg, #58a6ff, #2eeea0);
+      color:#fff;
+      box-shadow: 0 4px 15px rgba(43,122,238,0.4);
+    }
+
+    /* HEADER */
+    header {
+      position: relative;
+      height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      padding-top: 60px;
+    }
+
+    header h1 {
+      position: relative;
+      font-size: 60px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+      color: #2b7aee;
+      z-index: 2;
+    }
+
+    header p {
+      position: relative;
+      font-size: 22px;
+      opacity: 0.9;
+      width: 60%;
+      z-index: 2;
+    }
+
+    /* كلمة NetZen كبيرة تتحرك في الخلفية */
+    header::before {
+      content: "NetZen ";
+      position: absolute;
+      font-size: 310px;
+      font-weight: 800;
+      color: rgba(88,166,255,0.08);
+      letter-spacing: 20px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      animation: floatText 6s ease-in-out infinite alternate;
+      white-space: nowrap;
+    }
+
+    @keyframes floatText {
+      0% { transform: translate(-50%, -50%) translate(0px, 0px); }
+      25% { transform: translate(-50%, -50%) translate(15px, -10px); }
+      50% { transform: translate(-50%, -50%) translate(-15px, 10px); }
+      75% { transform: translate(-50%, -50%) translate(10px, -15px); }
+      100% { transform: translate(-50%, -50%) translate(-10px, 15px); }
+    }
+
+    #network-bg {
+      position: absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      z-index:1;
+    }
+
+    /* SECTION */
+    section {
+      padding: 60px 40px;
+      max-width: 1200px;
+      margin: auto;
+      animation: fadeIn 1.2s ease;
+    }
+
+    h2 {
+      font-size: 34px;
+      color: #2b7aee;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: linear-gradient(135deg, #d0f0fd, #e0fff5);
+      padding: 25px;
+      border-radius: 16px;
+      transition: 0.3s;
+      border: 1px solid #a0d4ff;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 25px rgba(43,122,238,0.3);
+      border-color: #58a6ff;
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: #2b7aee;
+      text-align: center;
+    }
+
+    .card p {
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #f0f8ff;
+      margin-top: 40px;
+      border-top: 1px solid #a0d4ff;
+      opacity: 0.9;
+    }
+
+    form input, form textarea {
+      background: #fff;
+      padding: 15px;
+      border: 1px solid #a0d4ff;
+      border-radius: 10px;
+      width: 100%;
+      color: #333;
+    }
+
+    button {
+      padding: 14px;
+      width: 100%;
+      background: linear-gradient(45deg, #2b7aee, #58a6ff);
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: linear-gradient(45deg, #58a6ff, #2eeea0);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#services">Services</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#contact">Contact Us</a>
+</nav>
+
+<header id="home">
+  <h1>NetZen</h1>
+  <p>نوفر حلول تكنولوجيا المعلومات باحترافية عالية، تشمل إدارة السيرفرات ، الأمن السيبراني، ورفع كفاءة بيئة العمل داخل شركتك.</p>
+
+   
+  <canvas id="network-bg"></canvas>
+</header>
+<!-- CTA BUTTON -->
+<div style="margin-top:30px; text-align:center;">
+  <a href="#contact" 
+     style="background:#2b7aee; color:#fff; padding:15px 35px; border-radius:8px; 
+            font-size:20px; text-decoration:none; transition:0.3s;">
+    تواصل معنا الآن
+  </a>
+</div>
+
+
+
+<section id="services">
+  <h2>💼 خدماتنا</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80" alt="حلول الشبكات">
+      <h3>حلول وإدارة الشبكات</h3>
+      <p>تصميم الشبكات – الروترات – السويتشات – تأمين الشبكات – مراقبة الباندويث.</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80" alt="إدارة السيرفرات">
+      <h3>إدارة السيرفرات والافتراضيات</h3>
+      <p>Active Directory – Windows Servers – VMware – Hyper-V – Zero Downtime Migration.</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1591696205602-2f950c417cb9?auto=format&fit=crop&w=1200&q=80" alt="الأمن السيبراني">
+      <h3>الأمن السيبراني</h3>
+      <p>Firewalls – Antivirus – سياسات الأمان – مراقبة الهجمات.</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1591696205602-2f950c417cb9?auto=format&fit=crop&w=1200&q=80" alt="النسخ الاحتياطي">
+      <h3>النسخ الاحتياطي</h3>
+      <p>Veeam Backup – DR Plan – النسخ الاحتياطي للسيرفرات.</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80" alt="الدعم الفني">
+      <h3>الدعم الفني</h3>
+      <p>حل مشاكل الكمبيوتر – الطباعة – الشبكة – البريد الإلكتروني.</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80" alt="كاميرات المراقبة">
+      <h3>كاميرات المراقبة</h3>
+      <p>تركيب كاميرات – متابعة عن بعد – أنظمة NVR.</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80" alt="إدارة الأصول">
+      <h3>إدارة الأصول IT Asset Management</h3>
+      <p>Snipe-IT – إدارة الأجهزة – تتبع الأصول والـ Spare Parts.</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80" alt="ITSM">
+      <h3>أنظمة التذاكر والدعم الفني ITSM</h3>
+      <p>ManageEngine ServiceDesk Plus – SLA – التذاكر عبر الإيميل – التقارير – الأتمتة.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTERS -->
+<div style="margin-top:70px; display:flex; justify-content:center; gap:60px; flex-wrap:wrap;">
+
+  <div style="text-align:center;">
+    <h2 style="font-size:45px; color:#2b7aee;">+5</h2>
+    <p style="font-size:18px; color:#444;">عميل</p>
+  </div>
+
+  <div style="text-align:center;">
+    <h2 style="font-size:45px; color:#2b7aee;">+1</h2>
+    <p style="font-size:18px; color:#444;">مشروع سحابي</p>
+  </div>
+
+  <div style="text-align:center;">
+    <h2 style="font-size:45px; color:#2b7aee;">+1000</h2>
+    <p style="font-size:18px; color:#444;">مشكلة تم حلها</p>
+  </div>
+
+</div>
+
+<section id="contact">
+  <h2>📨 Contact Us</h2>
+  <div style="max-width:600px; margin:auto; display:flex; flex-direction:column; gap:20px; font-size:18px; text-align:center;">
+    <div>
+      📧 Email: <a href="mailto:your.email@example.com" style="color:#2b7aee; text-decoration:none;">your.email@example.com</a>
+    </div>
+    <div>
+      📞 Phone: <a href="tel:+201234567890" style="color:#2b7aee; text-decoration:none;">+20 123 456 7890</a>
+    </div>
+    <div>
+      🔗 LinkedIn: <a href="https://www.linkedin.com/in/yourprofile" target="_blank" style="color:#2b7aee; text-decoration:none;">linkedin.com/in/yourprofile</a>
+    </div>
+    <div>
+      👍 Facebook: <a href="https://www.facebook.com/yourprofile" target="_blank" style="color:#2b7aee; text-decoration:none;">facebook.com/yourprofile</a>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  © 2025 NetZen 
+</footer>
+
+<script>
+const canvas = document.getElementById('network-bg');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let nodes = [];
+const nodeCount = 60;
+for(let i=0;i<nodeCount;i++){
+  nodes.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    vx: (Math.random()-0.5)*0.5,
+    vy: (Math.random()-0.5)*0.5,
+    radius: Math.random()*2+1
+  });
+}
+
+let particles = [];
+const particleCount = 30;
+for(let i=0;i<particleCount;i++){
+  particles.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    vx: (Math.random()-0.5)*0.3,
+    vy: (Math.random()-0.5)*0.3,
+    radius: Math.random()*4+2,
+    alpha: Math.random()*0.5+0.2
+  });
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  // شبكة nodes
+  for(let i=0;i<nodeCount;i++){
+    for(let j=i+1;j<nodeCount;j++){
+      let dx = nodes[i].x - nodes[j].x;
+      let dy = nodes[i].y - nodes[j].y;
+      let dist = Math.sqrt(dx*dx + dy*dy);
+      if(dist < 120){
+        ctx.strokeStyle = 'rgba(43,122,238,' + (1 - dist/120) + ')';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(nodes[i].x,nodes[i].y);
+        ctx.lineTo(nodes[j].x,nodes[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+
+  nodes.forEach(n=>{
+    n.x += n.vx;
+    n.y += n.vy;
+    if(n.x < 0 || n.x > canvas.width) n.vx *= -1;
+    if(n.y < 0 || n.y > canvas.height) n.vy *= -1;
+    ctx.fillStyle = '#58a6ff';
+    ctx.beginPath();
+    ctx.arc(n.x,n.y,n.radius,0,Math.PI*2);
+    ctx.fill();
+  });
+
+  // Particles floating
+  particles.forEach(p=>{
+    p.x += p.vx;
+    p.y += p.vy;
+    if(p.x<0 || p.x>canvas.width) p.vx*=-1;
+    if(p.y<0 || p.y>canvas.height) p.vy*=-1;
+    ctx.fillStyle = 'rgba(43,122,238,'+p.alpha+')';
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+    ctx.fill();
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+window.addEventListener('resize',()=>{
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
